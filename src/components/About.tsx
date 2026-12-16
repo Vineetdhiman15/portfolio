@@ -2,19 +2,19 @@ import { motion } from 'framer-motion';
 
 export default function About() {
     const highlights = [
-        { title: "Technical Leadership", desc: "Architecture & design reviews, TDD, CI/CD standards, mentoring 10+ engineers" },
-        { title: "Frontend Architecture", desc: "React, Next.js, TypeScript, Redux Toolkit/Saga, Micro Frontends & Design Systems" },
-        { title: "Backend & APIs", desc: "Node.js, Express.js, REST, GraphQL/Apollo, BFF middleware, Microservices" },
-        { title: "Data & Cloud Infrastructure", desc: "AWS (CloudFront, Lambda@Edge, S3, EC2), Docker, Redis, MongoDB, Firestore" },
-        { title: "AI Integration & GenAI", desc: "RAG pipelines, LangChain, OpenAI/Anthropic APIs, Prompt Engineering, LLMs in prod" },
-        { title: "Quality & Optimization", desc: "Jest, Cypress, TDD, Core Web Vitals, 20-30% faster page loads & zero-downtime releases" }
+        { title: "AI Agents & GenAI", desc: "AI Agents, Agent Orchestration, Model Context Protocol (MCP), RAG pipelines, LangChain, OpenAI & Anthropic APIs" },
+        { title: "Backend & APIs", desc: "Python, Node.js, TypeScript, Express.js, RESTful APIs, GraphQL/Apollo, BFF Middleware, Microservices" },
+        { title: "Frontend Architecture", desc: "React, Next.js, Gatsby, Redux Toolkit/Saga, Micro Frontends (Module Federation), Design Systems" },
+        { title: "Databases & Cloud", desc: "PostgreSQL, MySQL, MongoDB, Firestore, Redis, AWS (S3, Lambda, CloudFront, EC2, IAM), Docker, Kubernetes" },
+        { title: "Engineering Leadership", desc: "Clear priorities, individual KPIs, 1:1 reviews, code & design reviews, and roadmap/sprint planning with PMs" },
+        { title: "Quality & DevOps", desc: "CI/CD (GitHub Actions, Jenkins), Turborepo, Nx Monorepo, Jest, Cypress, TDD, WCAG 2.1 Accessibility" }
     ];
 
     const keyMetrics = [
         { stat: "8+ Yrs", label: "Full-Stack Experience" },
         { stat: "32%", label: "Conversion Uplift (Banking)" },
-        { stat: "35%", label: "API Round-Trips Reduced" },
-        { stat: "10+", label: "Engineers Mentored" }
+        { stat: "28%", label: "GenAI Engagement Boost" },
+        { stat: "35%", label: "API Round-Trips Reduced" }
     ];
 
     return (
@@ -48,20 +48,20 @@ export default function About() {
                     {/* Left Column: Detailed Bio */}
                     <div className="lg:w-1/2 space-y-6 text-lg text-gray-300 leading-relaxed">
                         <p>
-                            I’m <span className="text-white font-bold">Vineet Dhiman</span>, a <span className="text-cyan-400 font-semibold">Full-Stack Engineering Lead</span> with <span className="text-white font-semibold">8+ years</span> building and scaling production systems end-to-end — from React/Next.js frontends to Node.js/Express backends, REST & GraphQL APIs, and AWS cloud infrastructure — across fintech, banking, healthcare, and e-commerce (<span className="text-white font-medium">Sberbank, JPMorgan Chase, Cimpress, Publicis Sapient</span>).
+                            I’m <span className="text-white font-bold">Vineet Dhiman</span>, a <span className="text-cyan-400 font-semibold">Lead Full Stack AI Engineer</span> with <span className="text-white font-semibold">8+ years</span> building secure, scalable web platforms end to end — with <span className="text-white font-medium">Python, Node.js/TypeScript, React, and AWS</span> — across banking, commercial real estate, e-commerce, and healthcare (<span className="text-white font-medium">Sberbank, JPMorgan Chase, Cimpress, Publicis Sapient</span>).
                         </p>
                         <p>
-                            Alongside hands-on engineering, I regularly own technical leadership: architecture decisions, design/code reviews, engineering standards (TDD, Linting, CI/CD), and mentoring — several mentees have gone on to more senior roles.
+                            I specialize in <span className="text-purple-400 font-semibold">AI agent development, LLM orchestration, and MCP integrations</span> — building multi-step Python agents connected to internal tools and data via MCP servers, and shipping GenAI/LLM features to production in banking.
                         </p>
                         <p>
-                            I specialize in architecting modern micro-frontends and backend microservices, integrating <span className="text-purple-400 font-semibold">Generative AI & LLMs in production</span> (RAG pipelines, LangChain, Anthropic/OpenAI APIs), and driving 20–30%+ gains in conversion and load performance.
+                            Alongside hands-on engineering, I lead engineers through clear priorities, individual KPIs, one-to-one reviews, and pairing/design sessions, and partner with product managers on roadmap, sprint planning, and delivery.
                         </p>
                         <div className="pt-2 p-4 rounded-xl bg-white/5 border border-white/10">
                             <p className="text-sm font-mono text-cyan-300 font-semibold mb-1">
                                 Core Capabilities:
                             </p>
                             <p className="text-sm text-gray-400">
-                                React • Next.js • Node.js • TypeScript • AWS • Microservices • GraphQL • RAG / LLMs • Redis • MongoDB • Jest • Cypress
+                                Python • Node.js • TypeScript • React • Next.js • AWS • AI Agents & MCP • LLMs / RAG • PostgreSQL • Microservices • Docker • Kubernetes
                             </p>
                         </div>
                     </div>

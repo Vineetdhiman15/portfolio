@@ -4,15 +4,15 @@ export default function Philosophy() {
     const pillars = [
         {
             title: "Scalable Architecture",
-            desc: "I design systems, not just features. From Micro-Frontends to Design Systems, I build maintainable, decoupled architectures that teams can scale horizontally without friction."
+            desc: "I design systems, not just features. From Micro Frontends and Module Federation to BFF middleware and microservices, I build maintainable, decoupled architectures that scale cleanly."
         },
         {
-            title: "AI & Automation",
-            desc: "I leverage LLMs and copilots to automate repetitive tasks, generate test cases, and enhance code documentation, allowing engineers to focus on complex problem solving."
+            title: "AI Agents & Automation",
+            desc: "I build Python AI agents, LLM orchestration, and MCP server integrations for production, while leveraging LLM-assisted workflows to accelerate documentation, testing, and refactoring."
         },
         {
-            title: "Product-Minded Engineering",
-            desc: "Technical excellence means nothing if it doesn't serve the user. I bridge the gap between design vision and implementation, ensuring performance and accessibility."
+            title: "Product-Minded Leadership",
+            desc: "I lead engineers through clear priorities, individual KPIs, and regular feedback, partnering with product managers on roadmap, sprint planning, accessibility, and measurable user impact."
         }
     ];
 

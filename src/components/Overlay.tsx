@@ -63,13 +63,13 @@ export default function Overlay({ scrollYProgress }: { scrollYProgress: MotionVa
                         Vineet Dhiman
                     </h1>
                     <h2 className="text-xl md:text-3xl font-semibold tracking-tight text-cyan-400 mb-4 uppercase">
-                        Full Stack Engineering Lead (8+ yrs)
+                        Lead Full Stack AI Engineer (8+ yrs)
                     </h2>
                     <p className="text-base md:text-lg font-light text-gray-300 mb-8 max-w-2xl">
-                        React.js • Node.js • TypeScript • AWS • Microservices • GenAI / LLM & RAG
+                        Python • Node.js • TypeScript • React • AWS • AI Agents & MCP • GenAI / LLM & RAG
                     </p>
                     <a
-                        href="https://drive.google.com/uc?export=download&id=1qHR9jo8BHj6OuMlgsTqIyRxxg9my7d5L"
+                        href="https://drive.google.com/uc?export=download&id=1vZxShxwY7lO6y8IAnZkiWdgSuLIMuyEY"
                         className="pointer-events-auto px-8 py-4 bg-white text-black font-bold rounded-full hover:bg-cyan-400 transition-colors shadow-lg shadow-cyan-500/10"
                         download
                     >
@@ -87,7 +87,7 @@ export default function Overlay({ scrollYProgress }: { scrollYProgress: MotionVa
                 {/* Section 3 */}
                 <motion.div style={{ y: y3, opacity: opacity3 }} className="absolute inset-0 flex flex-col items-end justify-center right-10 md:right-20 text-right">
                     <h2 className="text-4xl md:text-6xl font-semibold leading-tight max-w-lg">
-                        Architecting Cloud, Microservices & GenAI solutions.
+                        Architecting AI Agents, Microservices & Cloud solutions.
                     </h2>
                 </motion.div>
 

@@ -1,30 +1,35 @@
 import { motion } from 'framer-motion';
 
 export default function SkillsAndEducation() {
-    const skillCategories = [
+    const skillCategories: { title: string; skills: string[]; featured?: boolean }[] = [
         {
-            title: "Technical Leadership",
-            skills: ["Architecture Reviews", "Engineering Standards", "TDD & Linting", "CI/CD Pipeline Design", "Mentorship & Onboarding", "Agile / Scrum Delivery"]
-        },
-        {
-            title: "Frontend Architecture",
-            skills: ["React", "Next.js", "TypeScript", "JavaScript (ES6+)", "Redux Toolkit", "Redux-Saga", "Styled Components", "Micro Frontends & Module Federation", "Gatsby", "Design Systems", "Accessibility (WCAG 2.1/ARIA)"]
+            title: "AI & Agents",
+            featured: true,
+            skills: ["AI Agents", "Agent Orchestration", "Model Context Protocol (MCP)", "Tool Calling", "Generative AI", "LLMs", "OpenAI API", "Anthropic API", "Prompt Engineering", "RAG Pipelines", "LangChain"]
         },
         {
             title: "Backend & APIs",
-            skills: ["Node.js", "Express.js", "REST APIs", "GraphQL / Apollo", "BFF Middleware", "Microservices", "API Design & Contracts"]
+            skills: ["Python", "Node.js", "TypeScript", "JavaScript (ES6+)", "Express.js", "RESTful APIs", "GraphQL", "Apollo Server", "BFF Middleware", "Microservices", "API Contract Design", "User Authentication"]
         },
         {
-            title: "Data & Cloud Infrastructure",
-            skills: ["MongoDB", "Firebase / Firestore", "Redis", "AWS (Lambda, S3, CloudFront, EC2, IAM, Lambda@Edge)", "Docker", "CI/CD (GitHub Actions, Jenkins)"]
+            title: "Frontend",
+            skills: ["React", "Next.js", "Gatsby", "Redux Toolkit", "Redux-Saga", "D3.js", "HTML5", "CSS3/SCSS", "Styled Components", "Tailwind CSS"]
         },
         {
-            title: "AI Integration & GenAI",
-            skills: ["Generative AI & LLMs in Production", "OpenAI APIs", "Anthropic APIs", "RAG Pipelines", "LangChain", "Prompt Engineering", "AI-Assisted Development"]
+            title: "Architecture",
+            skills: ["Distributed/Microservice Architecture", "Micro Frontends", "Module Federation", "Design Systems", "SSR", "SSG", "Performance Optimization", "i18n"]
         },
         {
-            title: "Quality & Performance",
-            skills: ["Jest", "Cypress", "TDD", "Core Web Vitals Optimization", "Webpack / Vite Code-Splitting", "D3.js Data Visualization"]
+            title: "Databases",
+            skills: ["PostgreSQL", "MySQL", "MongoDB", "Firebase (Firestore real-time listeners)", "Redis"]
+        },
+        {
+            title: "Cloud & DevOps",
+            skills: ["AWS (S3, Lambda, CloudFront, EC2, IAM)", "Docker", "Kubernetes", "CI/CD", "GitHub Actions", "Jenkins", "Turborepo", "Nx Monorepo", "Webpack", "Vite", "Git"]
+        },
+        {
+            title: "Testing & Quality",
+            skills: ["Jest", "Cypress", "React Testing Library", "TDD", "WCAG 2.1 Accessibility", "A/B Testing", "Agile"]
         }
     ];
 
@@ -46,7 +51,7 @@ export default function SkillsAndEducation() {
     const education = [
         {
             degree: "Bachelor of Technology",
-            institution: "Chandigarh Group of Colleges",
+            institution: "Chandigarh Group of Colleges • Chandigarh, India",
             period: "August 2013 – May 2017"
         },
         {
@@ -82,7 +87,7 @@ export default function SkillsAndEducation() {
                     {skillCategories.map((category, index) => (
                         <div
                             key={index}
-                            className="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-cyan-500/40 transition-all duration-300 group flex flex-col justify-between"
+                            className={`p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-cyan-500/40 transition-all duration-300 group flex flex-col justify-between ${category.featured ? 'md:col-span-2 lg:col-span-3' : ''}`}
                         >
                             <div>
                                 <h3 className="text-xl font-bold text-white mb-4 group-hover:text-cyan-400 transition-colors">

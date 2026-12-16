@@ -9,30 +9,34 @@ export default function Experience() {
             period: "Jan 2025 – Present",
             location: "Bengaluru, India",
             logo: "/logos/sberbank.svg",
-            tech: ["React", "TypeScript", "Node.js", "Express.js", "MongoDB", "Micro-Frontends", "Microservices", "AWS CloudFront", "Lambda@Edge", "GenAI / RAG", "LangChain", "GitHub Actions"],
+            tech: ["Python", "AI Agents", "MCP", "GenAI / LLMs", "React", "TypeScript", "Micro Frontends (Module Federation)", "Node.js", "Express.js", "PostgreSQL", "AWS (S3, CloudFront, Lambda)", "GitHub Actions"],
             bullets: [
-                "Architected a full-stack digital banking platform: React/TypeScript/Redux Toolkit micro-frontends on the client, Node.js/Express.js microservices on the backend, backed by MongoDB — improved conversion 32%.",
-                "Built Node.js/Express.js APIs for core banking operations, authentication, and real-time financial data pipelines, achieving sub-200ms response times at scale.",
-                "Designed and shipped GenAI/LLM features in production — a RAG-backed chat interface and a personalized financial-recommendation engine — using LangChain, prompt engineering, and a Node.js/MongoDB backend for context retrieval and response grounding, boosting engagement 28%.",
-                "Implemented a CDN and edge-caching strategy using AWS CloudFront and Lambda@Edge for high-traffic API responses and static assets, reducing average latency and easing load on core banking services.",
-                "Owned CI/CD end-to-end using GitHub Actions and AWS (S3, CloudFront, Lambda), cutting deployment time 40% with zero-downtime releases.",
-                "Mentored 2 engineers via code reviews and pairing, improving team velocity 20%."
+                "Led the architecture of a full-stack digital banking platform, connecting backend microservices to React, TypeScript, and Micro Frontends (Module Federation); improved conversion rates by 32%.",
+                "Spearheaded CI/CD pipelines using GitHub Actions and AWS (S3, CloudFront, Lambda), slashing deployment time by 40% and enabling zero-downtime releases.",
+                "Engineered Node.js/Express.js microservice APIs backed by PostgreSQL for core banking operations, user authentication, and real-time financial data pipelines, achieving sub-200ms response times at scale.",
+                "Shipped Python-based GenAI/LLM features to production, including intelligent chat and personalized financial recommendations, boosting engagement by 28%.",
+                "Built AI agents in Python, orchestrating multi-step workflows and connecting LLMs to internal tools and data through MCP servers.",
+                "Managed and developed 2 junior engineers, setting day-to-day priorities and giving regular feedback through TypeScript code reviews, pairing, and design sessions; lifted team velocity 20%.",
+                "Set and tracked individual KPIs, using one-to-one reviews to guide each engineer’s growth.",
+                "Partnered with product managers to prioritize the backlog, plan sprints, and track delivery against product goals."
             ]
         },
         {
-            company: "JPMorgan Chase & Co",
+            company: "JPMorgan Chase & Co.",
             role: "Software Engineer III",
             period: "Aug 2023 – Jan 2025",
             location: "Bengaluru, India",
             logo: "/logos/jpmorgan.svg",
-            tech: ["React", "TypeScript", "Redux-Saga", "Node.js", "Express.js", "BFF Middleware", "Microservices", "Design Systems", "AI-Assisted Tooling"],
+            tech: ["React", "TypeScript", "Micro Frontends", "Node.js", "Express.js", "BFF Middleware", "Python", "LLM Tooling", "Salt Design System", "REST APIs"],
             bullets: [
-                "Built a Commercial Real Estate platform full-stack: React/TypeScript/Redux-Saga micro-frontends + Node.js/Express.js backend services — increased deal conversion 24%.",
-                "Engineered a Node.js/Express.js BFF (Backend-for-Frontend) layer decoupling the UI from 8+ upstream services, cutting API round-trips 35% and improving load performance 30%.",
-                "Optimized the BFF's data-aggregation layer with request batching and short-lived response caching for high-traffic property-listing endpoints, reducing redundant calls to upstream services.",
-                "Used AI-assisted engineering workflows (AI pair-programming and code-review tooling) to accelerate refactors and documentation across the microservices layer.",
-                "Published 20+ reusable React components to JPMorgan's internal design system, speeding delivery across 4 squads.",
-                "Partnered with backend architects to define API contracts, data schemas, and service boundaries across 8+ microservices."
+                "Drove delivery of a full-stack Commercial Real Estate platform with React, TypeScript, Micro Frontends, and Node.js services, lifting deal conversion by 24%; published 20+ components to the Salt Design System.",
+                "Architected a Node.js/Express.js BFF middleware layer decoupling the frontend from 8+ upstream services, cutting API round-trips by 35% and improving page load by 30%.",
+                "Automated backend data processing and service integration tasks with Python, streamlining engineering workflows.",
+                "Pioneered LLM-assisted Python tooling to accelerate API documentation and developer workflows.",
+                "Led cross-team collaboration with product managers and backend architects to drive REST API contract and data schema design.",
+                "Worked with product managers to define requirements, prioritize the roadmap, and plan sprint deliverables.",
+                "Guided engineers in day-to-day work through task planning, blocker removal, and regular feedback.",
+                "Tracked delivery KPIs and shared progress, risks, and dependencies with stakeholders."
             ]
         },
         {
@@ -41,31 +45,35 @@ export default function Experience() {
             period: "Nov 2022 – Aug 2023",
             location: "Bengaluru, India",
             logo: "/logos/cimpress.svg",
-            tech: ["Gatsby", "React", "TypeScript", "REST APIs", "CDN Caching", "Cypress E2E", "ESLint / Prettier"],
+            tech: ["React", "Gatsby", "Python", "OpenAI API", "REST APIs", "CDN Caching", "Cypress E2E", "AI Pair-Programming"],
             bullets: [
-                "Led full-stack development for Drukwerkdeal (Netherlands' largest print e-commerce site) using Gatsby/React/TypeScript on the frontend and REST API integrations on the backend — 10% conversion uplift.",
-                "Integrated third-party REST APIs for product catalog, dynamic pricing, and multi-step checkout, building fallback and error-handling logic for high-traffic backend dependencies.",
-                "Introduced CDN-level caching for static assets and shared component bundles across 3 storefronts, reducing repeated asset requests and improving load-time consistency at scale.",
-                "Adopted early AI-assisted coding workflows (AI pair-programming tools) to speed up refactors and cut development turnaround on the component library.",
-                "Architected a shared React component library across 3 storefronts, cutting duplicate UI code 40%.",
-                "Authored Cypress E2E suites covering 85%+ of critical flows, cutting regression hotfixes 30%.",
-                "Mentored frontend engineers through weekly design reviews and pairing sessions."
+                "Integrated third-party REST APIs for product catalog, dynamic pricing, and multi-step checkout, ensuring graceful error handling and fallback states for high-traffic scenarios.",
+                "Wrote Python scripts to validate and transform product catalog and pricing data, strengthening data reliability.",
+                "Led full-stack delivery of Drukwerkdeal, the Netherlands’ largest print e-commerce platform, pairing React/Gatsby storefronts with REST API integrations; drove a 10% conversion uplift.",
+                "Prototyped LLM-powered features with Python and the OpenAI API to enrich product catalog data.",
+                "Architected a shared React component library used across 3 regional storefronts, reducing duplicated UI code by 40% and standardizing brand consistency.",
+                "Authored comprehensive Cypress E2E suites covering 85%+ of critical user journeys, improving CI reliability and reducing regression-related hotfixes by 30%.",
+                "Guided engineers through design reviews and pairing sessions, enforcing code quality and Git standards across cross-functional teams.",
+                "Introduced CDN-level caching for static assets and shared component bundles across 3 storefronts, improving load-time consistency.",
+                "Adopted AI pair-programming tools to speed up refactors and development on the component library."
             ]
         },
         {
             company: "Publicis Sapient",
-            role: "Senior Associate Technology",
-            period: "Dec 2020 – Nov 2022",
+            role: "Senior Associate",
+            period: "Jan 2021 – Nov 2022",
             location: "Gurugram, India",
             logo: "/logos/publicis.svg",
-            tech: ["Next.js", "React", "Redux", "Node.js", "Firebase / Firestore", "Redis", "WCAG 2.1 / ARIA"],
+            tech: ["Next.js", "Node.js", "MySQL", "Firebase / Firestore", "Redis", "React Testing Library", "WCAG 2.1 / ARIA"],
             bullets: [
-                "Led full-stack ownership of the Single Page Checkout rebuild — Next.js/React/Redux frontend + Node.js API integrations with shipping, payment, and order-management systems — driving 30% traffic growth and 18% higher checkout completion.",
-                "Built a Firebase-backed Customer Service module with real-time Firestore listeners and backend data sync, cutting support resolution time 25%.",
-                "Implemented Redis-backed session caching for the checkout flow, reducing repeated database reads and improving response times during high-traffic sale periods.",
-                "Began using AI pair-programming tools during development, an early step toward AI-augmented workflows.",
-                "Achieved 95% WCAG 2.1/ARIA compliance across the platform through semantic HTML and RTL test coverage.",
-                "Mentored 4 junior developers in JavaScript, React, Redux, and Next.js through structured onboarding and bi-weekly coaching."
+                "Developed Node.js API integrations with shipping providers, payment gateways, and MySQL-backed order management systems, enabling real-time order tracking and status updates for end users.",
+                "Launched a Firebase-backed Customer Service Help Module with real-time Firestore listeners, reducing average support resolution time by 25% through instant order visibility for service agents.",
+                "Revamped checkout and cart journeys across Next.js UI and Node.js APIs, growing organic traffic 30% and checkout completion 18%.",
+                "Achieved 95% WCAG 2.1/ARIA compliance through semantic HTML and React Testing Library test coverage, meeting enterprise accessibility requirements.",
+                "Upskilled 4 junior developers through structured onboarding plans and bi-weekly 1:1 technical coaching.",
+                "Implemented Redis-backed session caching for checkout, reducing repeated database reads during high-traffic sale periods.",
+                "Optimized order-management API queries and cached shipment-status data, reducing backend load at peak traffic.",
+                "Refactored complex modules to reduce technical debt and improve maintainability."
             ]
         },
         {
@@ -74,28 +82,26 @@ export default function Experience() {
             period: "Sep 2020 – Dec 2020",
             location: "Pune, India",
             logo: "/logos/globant.svg",
-            tech: ["React", "Redux", "Healthcare APIs", "D3.js", "ESLint Tooling", "Figma to Code"],
+            tech: ["React", "Redux", "Node.js", "D3.js", "REST APIs", "ESLint", "Figma"],
             bullets: [
-                "Built a React-Redux frontend integrated with backend healthcare REST APIs and data services, cutting page load 40% and bounce rate 20%.",
-                "Developed D3.js analytics dashboards consuming backend patient-data endpoints, increasing session duration 25%.",
-                "Collaborated with backend teams to shape efficient API response payloads for clinical dashboards, reducing over-fetching on data-heavy views.",
-                "Built automated linting and code-quality tooling (ESLint rule sets, pre-commit checks) that flagged issues before review, cutting manual review time.",
-                "Translated Figma prototypes into accessible, pixel-perfect components across screen sizes."
+                "Re-architected healthcare applications with React, Redux, and Node.js, achieving 40% faster page loads and a 20% lower bounce rate.",
+                "Built patient analytics dashboards with D3.js and Node.js REST APIs, increasing average session duration by 25%.",
+                "Partnered with UX designers to translate Figma prototypes into pixel-perfect, accessible React components across screen sizes.",
+                "Built linting and pre-commit checks with ESLint that flagged issues before review, cutting manual review time."
             ]
         },
         {
             company: "Cognizant",
-            role: "Programmer Analyst",
+            role: "Software Engineer",
             period: "Feb 2018 – Aug 2020",
             location: "Pune, India",
             logo: "/logos/cognizant.svg",
-            tech: ["React", "Redux", "Webpack / Vite", "D3.js", "Jest TDD", "REST APIs", "SCSS"],
+            tech: ["React", "Node.js", "Webpack", "Vite", "D3.js", "Jest", "TDD", "ESLint / Prettier"],
             bullets: [
-                "Delivered a mobile-first React/Redux platform with REST API backend integration, growing mobile traffic 15% and engagement 25%.",
-                "Refactored a legacy app with Webpack/Vite code-splitting, cutting bundle size 30% and improving Time to Interactive 22%.",
-                "Built D3.js dashboards consuming backend KPI-reporting endpoints, improving decision speed 30%.",
-                "Collaborated with backend engineers to define efficient API response formats and contributed to a caching strategy for frequently accessed KPI data.",
-                "Built automated test scaffolding and CI lint/format checks (Jest, ESLint, Prettier), establishing TDD standards across the team that cut production bugs 20% over two release cycles."
+                "Delivered a mobile-first platform with React and Node.js services, increasing mobile traffic by 15% and engagement 25%.",
+                "Modernized a legacy multi-page codebase with Webpack and Vite, cutting bundle size by 30% and Time to Interactive by 22%.",
+                "Launched self-serve KPI reporting with Node.js APIs and D3.js, improving decision efficiency by 30%.",
+                "Instituted TDD practices with Jest and enforced ESLint/Prettier standards, reducing production bugs by 20% over two release cycles."
             ]
         },
         {

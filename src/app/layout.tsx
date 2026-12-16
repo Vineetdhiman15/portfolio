@@ -5,8 +5,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Vineet Dhiman | Lead Software Engineer",
-  description: "Senior Frontend Engineer specializing in React, Next.js, and AI-driven development. I build scalable architectures and lead high-performance teams.",
+  title: "Vineet Dhiman | Lead Full Stack AI Engineer",
+  description: "Lead Full Stack AI Engineer with 8+ years building secure, scalable web platforms, AI agents, LLM orchestration, MCP integrations, Python, Node.js/TypeScript, React, and AWS.",
 };
 
 export default function RootLayout({
