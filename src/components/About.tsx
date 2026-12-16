@@ -129,9 +129,9 @@ export default function About() {
                                 I’m <span className="text-white font-semibold">Vineet Dhiman</span>, a{' '}
                                 <span className="text-cyan-300 font-medium">Lead Full Stack AI Engineer</span> with{' '}
                                 <span className="text-white font-medium">8+ years</span> building secure, scalable web
-                                platforms end to end — with{' '}
+                                platforms end to end - with{' '}
                                 <span className="text-white font-medium">Python, Node.js/TypeScript, React, and AWS</span>{' '}
-                                — across banking, commercial real estate, e-commerce, and healthcare (
+                                - across banking, commercial real estate, e-commerce, and healthcare (
                                 <span className="text-white font-medium">
                                     Sberbank, JPMorgan Chase, Cimpress, Publicis Sapient
                                 </span>
@@ -142,7 +142,7 @@ export default function About() {
                                 <span className="text-emerald-300 font-medium">
                                     AI agent development, LLM orchestration, and MCP integrations
                                 </span>{' '}
-                                — building multi-step Python agents connected to internal tools and data via MCP
+                                - building multi-step Python agents connected to internal tools and data via MCP
                                 servers, and shipping GenAI/LLM features to production in banking.
                             </p>
                             <p className="text-zinc-400">

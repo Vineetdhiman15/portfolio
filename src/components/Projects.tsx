@@ -19,7 +19,7 @@ const experiences: ExperienceItem[] = [
     {
         company: 'Sberbank',
         role: 'Lead Software Engineer',
-        period: 'Jan 2025 – Present',
+        period: 'Jan 2025 - Present',
         location: 'Bengaluru, India',
         logo: '/logos/sberbank.svg',
         highlights: ['+32% Conversion', '-40% Deploy Time', '<200ms APIs', '+28% GenAI Engagement', '+20% Velocity'],
@@ -38,7 +38,7 @@ const experiences: ExperienceItem[] = [
     {
         company: 'JPMorgan Chase & Co.',
         role: 'Software Engineer III',
-        period: 'Aug 2023 – Jan 2025',
+        period: 'Aug 2023 - Jan 2025',
         location: 'Bengaluru, India',
         logo: '/logos/jpmorgan.svg',
         highlights: ['+24% Deal Conversion', '20+ Salt Components', '-35% API Round-Trips', '+30% Page Load'],
@@ -57,7 +57,7 @@ const experiences: ExperienceItem[] = [
     {
         company: 'Cimpress',
         role: 'Senior Software Engineer',
-        period: 'Nov 2022 – Aug 2023',
+        period: 'Nov 2022 - Aug 2023',
         location: 'Bengaluru, India',
         logo: '/logos/cimpress.svg',
         highlights: ['+10% Conversion', '-40% Duplicate UI', '85%+ E2E Coverage', '-30% Hotfixes'],
@@ -77,7 +77,7 @@ const experiences: ExperienceItem[] = [
     {
         company: 'Publicis Sapient',
         role: 'Senior Associate',
-        period: 'Jan 2021 – Nov 2022',
+        period: 'Jan 2021 - Nov 2022',
         location: 'Gurugram, India',
         logo: '/logos/publicis.svg',
         highlights: ['+30% Organic Traffic', '+18% Checkout Completion', '-25% Support Time', '95% WCAG 2.1'],
@@ -96,7 +96,7 @@ const experiences: ExperienceItem[] = [
     {
         company: 'Globant',
         role: 'Software Engineer',
-        period: 'Sep 2020 – Dec 2020',
+        period: 'Sep 2020 - Dec 2020',
         location: 'Pune, India',
         logo: '/logos/globant.svg',
         highlights: ['+40% Faster Load', '-20% Bounce Rate', '+25% Session Duration'],
@@ -111,7 +111,7 @@ const experiences: ExperienceItem[] = [
     {
         company: 'Cognizant',
         role: 'Software Engineer',
-        period: 'Feb 2018 – Aug 2020',
+        period: 'Feb 2018 - Aug 2020',
         location: 'Pune, India',
         logo: '/logos/cognizant.svg',
         highlights: ['-30% Bundle Size', '+22% TTI', '+30% Decision Speed', '-20% Prod Bugs'],
@@ -126,7 +126,7 @@ const experiences: ExperienceItem[] = [
     {
         company: 'Kansal Group',
         role: 'Design Engineer',
-        period: 'Jul 2017 – Feb 2018',
+        period: 'Jul 2017 - Feb 2018',
         location: 'Mohali, Punjab, India',
         highlights: ['CAD Modeling', 'Prototyping', 'Material Optimization'],
         tech: ['CAD Modeling', 'Product Prototyping', 'Physical Testing', 'Technical Drawings'],
@@ -139,9 +139,9 @@ const experiences: ExperienceItem[] = [
 ];
 
 const internships = [
-    { title: 'Philips Lighting', role: 'Intern', period: 'Jan 2017 – Jun 2017', location: 'Mohali, Punjab' },
-    { title: 'Indian Air Force', role: 'Intern', period: 'Jan 2016 – Feb 2016', location: 'Chandigarh, India' },
-    { title: 'Mahindra Group', role: 'Intern', period: 'May 2015 – Jun 2015', location: 'Mohali, Punjab' },
+    { title: 'Philips Lighting', role: 'Intern', period: 'Jan 2017 - Jun 2017', location: 'Mohali, Punjab' },
+    { title: 'Indian Air Force', role: 'Intern', period: 'Jan 2016 - Feb 2016', location: 'Chandigarh, India' },
+    { title: 'Mahindra Group', role: 'Intern', period: 'May 2015 - Jun 2015', location: 'Mohali, Punjab' },
 ];
 
 function ExperienceDetailCard({ exp }: { exp: ExperienceItem }) {
@@ -361,7 +361,7 @@ export default function Experience() {
                         <h3 className="font-display text-lg font-semibold text-zinc-200">
                             Early Career Internships
                         </h3>
-                        <span className="text-xs font-mono text-zinc-500">2015 – 2017</span>
+                        <span className="text-xs font-mono text-zinc-500">2015 - 2017</span>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         {internships.map((intern) => (

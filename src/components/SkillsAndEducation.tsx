@@ -117,12 +117,12 @@ const education = [
     {
         degree: 'Bachelor of Technology',
         institution: 'Chandigarh Group of Colleges • Chandigarh, India',
-        period: 'August 2013 – May 2017',
+        period: 'August 2013 - May 2017',
     },
     {
         degree: 'High Schooling',
         institution: 'Kendriya Vidyalaya',
-        period: '2003 – 2013',
+        period: '2003 - 2013',
     },
 ];
 
