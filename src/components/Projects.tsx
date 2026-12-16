@@ -149,19 +149,20 @@ function ExperienceDetailCard({ exp }: { exp: ExperienceItem }) {
         <div className="p-7 md:p-9 rounded-3xl bg-[#0b0b10]/95 border border-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] flex flex-col gap-6">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.07]">
-                <div className="flex items-center gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                     {exp.logo ? (
-                        <div className="w-14 h-14 bg-white rounded-2xl p-2 flex items-center justify-center shrink-0 shadow-md relative overflow-hidden">
+                        <div className="w-40 sm:w-44 h-16 bg-white rounded-2xl px-4 py-3 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
                             <Image
                                 src={exp.logo}
                                 alt={`${exp.company} logo`}
-                                fill
-                                className="object-contain p-2"
+                                width={160}
+                                height={48}
+                                className="w-full h-full object-contain"
                             />
                         </div>
                     ) : (
-                        <div className="w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0 font-display font-bold text-lg text-zinc-300">
-                            {exp.company.charAt(0)}
+                        <div className="w-40 sm:w-44 h-16 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0 font-display font-bold text-sm tracking-wide text-zinc-200 px-3">
+                            {exp.company}
                         </div>
                     )}
                     <div>
@@ -257,22 +258,20 @@ export default function Experience() {
                         <button
                             type="button"
                             onClick={() => setViewAll(false)}
-                            className={`px-4 py-1.5 rounded-full text-xs font-mono transition-colors ${
-                                !viewAll
-                                    ? 'bg-white text-zinc-950 font-semibold'
-                                    : 'text-zinc-400 hover:text-white'
-                            }`}
+                            className={`px-4 py-1.5 rounded-full text-xs font-mono transition-colors ${!viewAll
+                                ? 'bg-white text-zinc-950 font-semibold'
+                                : 'text-zinc-400 hover:text-white'
+                                }`}
                         >
                             Interactive View
                         </button>
                         <button
                             type="button"
                             onClick={() => setViewAll(true)}
-                            className={`px-4 py-1.5 rounded-full text-xs font-mono transition-colors ${
-                                viewAll
-                                    ? 'bg-white text-zinc-950 font-semibold'
-                                    : 'text-zinc-400 hover:text-white'
-                            }`}
+                            className={`px-4 py-1.5 rounded-full text-xs font-mono transition-colors ${viewAll
+                                ? 'bg-white text-zinc-950 font-semibold'
+                                : 'text-zinc-400 hover:text-white'
+                                }`}
                         >
                             All Roles ({experiences.length})
                         </button>
@@ -297,11 +296,10 @@ export default function Experience() {
                                         key={exp.company}
                                         type="button"
                                         onClick={() => setSelectedIndex(index)}
-                                        className={`relative shrink-0 lg:shrink text-left p-4 rounded-2xl border transition-all duration-200 flex items-center gap-3.5 min-w-[230px] lg:min-w-0 ${
-                                            isActive
-                                                ? 'bg-[#10121a] border-cyan-400/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                                                : 'bg-[#0b0b10]/60 border-white/[0.06] hover:border-white/15 hover:bg-[#0e1017]'
-                                        }`}
+                                        className={`relative shrink-0 lg:shrink text-left p-4 rounded-2xl border transition-all duration-200 flex items-center gap-3.5 min-w-[270px] lg:min-w-0 ${isActive
+                                            ? 'bg-[#10121a] border-cyan-400/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                                            : 'bg-[#0b0b10]/60 border-white/[0.06] hover:border-white/15 hover:bg-[#0e1017]'
+                                            }`}
                                     >
                                         {isActive && (
                                             <motion.span
@@ -311,17 +309,18 @@ export default function Experience() {
                                         )}
 
                                         {exp.logo ? (
-                                            <div className="w-10 h-10 bg-white rounded-xl p-1.5 flex items-center justify-center shrink-0 relative overflow-hidden">
+                                            <div className="w-28 h-12 bg-white rounded-xl px-3 py-2 flex items-center justify-center shrink-0 overflow-hidden">
                                                 <Image
                                                     src={exp.logo}
                                                     alt={`${exp.company} logo`}
-                                                    fill
-                                                    className="object-contain p-1.5"
+                                                    width={112}
+                                                    height={40}
+                                                    className="w-full h-full object-contain"
                                                 />
                                             </div>
                                         ) : (
-                                            <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0 font-display font-bold text-sm text-zinc-300">
-                                                {exp.company.charAt(0)}
+                                            <div className="w-28 h-12 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0 font-display font-bold text-xs text-zinc-300">
+                                                {exp.company.split(' ')[0]}
                                             </div>
                                         )}
 
