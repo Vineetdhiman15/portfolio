@@ -1,70 +1,137 @@
 'use client';
 
+import { useState } from 'react';
+import Navbar, { RESUME_DOWNLOAD_URL } from '@/components/Navbar';
 import ScrollyCanvas from '@/components/ScrollyCanvas';
 import Overlay from '@/components/Overlay';
-import Experience from '@/components/Projects';
-import SkillsAndEducation from '@/components/SkillsAndEducation';
 import About from '@/components/About';
+import Experience from '@/components/Projects';
 import Philosophy from '@/components/Philosophy';
+import SkillsAndEducation from '@/components/SkillsAndEducation';
 import Testimonials from '@/components/Testimonials';
 
+const EMAIL = 'vineetdhiman15@gmail.com';
+
+const socialLinks = [
+    { label: 'LinkedIn', href: 'https://linkedin.com/in/vineetdhiman0', external: true },
+    { label: 'Topmate', href: 'https://topmate.io/vineetdhiman', external: true },
+    { label: 'Calendly', href: 'https://calendly.com/vineetdhiman15/30min', external: true },
+    { label: 'WhatsApp', href: 'https://wa.me/919780634425', external: true },
+    { label: '+91-9780634425', href: 'tel:+919780634425', external: false },
+];
+
 export default function Home() {
-  return (
-    <main className="w-full bg-[#0a0a0a] flex flex-col items-center">
+    const [copied, setCopied] = useState(false);
 
-      {/* Scroll Section */}
-      <ScrollyCanvas frameCount={120}>
-        {({ scrollYProgress }) => (
-          <Overlay scrollYProgress={scrollYProgress} />
-        )}
-      </ScrollyCanvas>
+    const handleCopyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText(EMAIL);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            window.location.href = `mailto:${EMAIL}`;
+        }
+    };
 
-      {/* About Section */}
-      <About />
+    return (
+        <main className="w-full bg-[#050508] flex flex-col items-center">
+            <Navbar />
 
-      {/* Projects Section (Renamed to Experience in UI) */}
-      <Experience />
+            {/* Hero Scroll Sequence */}
+            <ScrollyCanvas frameCount={120}>
+                {({ scrollYProgress }) => <Overlay scrollYProgress={scrollYProgress} />}
+            </ScrollyCanvas>
 
-      {/* Engineering Philosophy */}
-      <Philosophy />
+            {/* About Section */}
+            <About />
 
-      {/* Skills & Education */}
-      <SkillsAndEducation />
+            {/* Experience Section */}
+            <Experience />
 
-      {/* Testimonials */}
-      <Testimonials />
+            {/* Engineering Philosophy */}
+            <Philosophy />
 
+            {/* Skills & Education */}
+            <SkillsAndEducation />
 
-      {/* Footer / Contact */}
-      <footer className="w-full py-20 bg-black/50 border-t border-white/5 flex flex-col items-center text-center">
-        <h2 className="text-2xl font-bold text-white mb-8">Get in Touch</h2>
+            {/* Testimonials */}
+            <Testimonials />
 
-        <a
-          href="https://drive.google.com/uc?export=download&id=1vZxShxwY7lO6y8IAnZkiWdgSuLIMuyEY"
-          className="mb-12 px-8 py-3 bg-white/10 border border-white/20 text-white font-semibold rounded-full hover:bg-white hover:text-black transition-all"
-          download
-        >
-          Download Resume
-        </a>
+            {/* Modern Contact / Footer CTA */}
+            <footer
+                id="contact"
+                className="scroll-mt-24 relative w-full py-24 px-6 md:px-12 bg-[#050508] border-t border-white/[0.07] flex flex-col items-center overflow-hidden"
+            >
+                <div className="absolute inset-0 bg-grid-pattern opacity-25 pointer-events-none" />
 
-        <div className="flex flex-wrap justify-center gap-6 md:gap-8 mb-12 text-gray-400 text-sm max-w-4xl px-4">
-          <a href="mailto:vineetdhiman15@gmail.com" className="hover:text-cyan-400 transition-colors">vineetdhiman15@gmail.com</a>
-          <span>•</span>
-          <a href="https://linkedin.com/in/vineetdhiman0" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition-colors">LinkedIn</a>
-          <span>•</span>
-          <a href="https://topmate.io/vineetdhiman" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Topmate</a>
-          <span>•</span>
-          <a href="https://calendly.com/vineetdhiman15/30min" target="_blank" rel="noopener noreferrer" className="hover:text-purple-400 transition-colors">Calendly</a>
-          <span>•</span>
-          <a href="tel:+919780634425" className="hover:text-cyan-400 transition-colors">+91-9780634425</a>
-          <span>•</span>
-          <a href="https://wa.me/919780634425" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">WhatsApp</a>
-        </div>
-        <p className="text-xs text-gray-600">
-          &copy; {new Date().getFullYear()} Vineet Dhiman. All rights reserved.
-        </p>
-      </footer>
+                <div className="relative z-10 w-full max-w-5xl rounded-3xl p-8 sm:p-12 md:p-14 bg-gradient-to-b from-[#0e1118] to-[#090a0f] border border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] text-center flex flex-col items-center">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-mono mb-6">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span>Bengaluru, India • Available for Leadership & AI Engineering</span>
+                    </div>
 
-    </main>
-  );
+                    <h2 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight max-w-2xl mb-4">
+                        Let’s build intelligent systems together.
+                    </h2>
+                    <p className="text-zinc-400 text-sm sm:text-base max-w-xl mb-8 leading-relaxed">
+                        Open to Lead Full Stack AI Engineer, Engineering Manager, and high-impact advisory opportunities.
+                    </p>
+
+                    {/* Primary Actions */}
+                    <div className="flex flex-wrap items-center justify-center gap-3.5 mb-10">
+                        <a
+                            href={`mailto:${EMAIL}`}
+                            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-zinc-950 text-sm font-semibold hover:bg-cyan-300 transition-colors"
+                        >
+                            <span>Email Me</span>
+                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                        </a>
+
+                        <button
+                            type="button"
+                            onClick={handleCopyEmail}
+                            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/[0.05] border border-white/15 text-zinc-200 text-sm font-mono hover:bg-white/10 transition-colors"
+                        >
+                            <span>{copied ? 'Copied!' : EMAIL}</span>
+                        </button>
+
+                        <a
+                            href={RESUME_DOWNLOAD_URL}
+                            download
+                            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-200 text-sm font-semibold hover:bg-cyan-400/20 transition-colors"
+                        >
+                            <span>Download Resume</span>
+                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    {/* Social Pills */}
+                    <div className="flex flex-wrap justify-center gap-2.5 pt-8 border-t border-white/[0.07] w-full">
+                        {socialLinks.map((link) => (
+                            <a
+                                key={link.label}
+                                href={link.href}
+                                target={link.external ? '_blank' : undefined}
+                                rel={link.external ? 'noopener noreferrer' : undefined}
+                                className="px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.08] text-xs font-mono text-zinc-300 hover:text-white hover:border-white/25 transition-colors"
+                            >
+                                {link.label}
+                            </a>
+                        ))}
+                    </div>
+                </div>
+
+                <p className="relative z-10 mt-10 text-xs font-mono text-zinc-600">
+                    &copy; {new Date().getFullYear()} Vineet Dhiman • Built with Next.js & Tailwind CSS
+                </p>
+            </footer>
+        </main>
+    );
 }
