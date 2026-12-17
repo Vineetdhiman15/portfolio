@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import { motion } from 'framer-motion';
+import { CheckCircleIcon, MessageIcon } from '@/components/Icons';
 
 const testimonials = [
     {
@@ -92,8 +93,9 @@ export default function Testimonials() {
                 {/* Header + Controls */}
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
                     <div>
-                        <span className="text-xs font-mono text-cyan-400 uppercase tracking-[0.2em] block mb-2.5">
-                            05 / Endorsements
+                        <span className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase tracking-[0.2em] mb-2.5">
+                            <MessageIcon className="w-3.5 h-3.5" />
+                            <span>05 / Endorsements</span>
                         </span>
                         <h2 className="font-display text-4xl md:text-5xl font-bold text-white tracking-tight">
                             Trusted by Engineers & Leads
@@ -151,17 +153,20 @@ export default function Testimonials() {
                                 </p>
                             </div>
 
-                            <div className="flex items-center gap-3.5 pt-5 border-t border-white/[0.06]">
-                                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400/25 to-emerald-400/25 border border-white/15 flex items-center justify-center text-white font-display font-bold text-sm shrink-0">
-                                    {t.name.charAt(0)}
+                            <div className="flex items-center justify-between gap-3 pt-5 border-t border-white/[0.06]">
+                                <div className="flex items-center gap-3.5 min-w-0">
+                                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400/25 to-emerald-400/25 border border-white/15 flex items-center justify-center text-white font-display font-bold text-sm shrink-0">
+                                        {t.name.charAt(0)}
+                                    </div>
+                                    <div className="min-w-0">
+                                        <h4 className="font-display text-sm font-semibold text-white truncate">
+                                            {t.name}
+                                        </h4>
+                                        <p className="text-xs font-mono text-cyan-300 truncate">{t.role}</p>
+                                        <p className="text-[11px] text-zinc-500 truncate">{t.company}</p>
+                                    </div>
                                 </div>
-                                <div className="min-w-0">
-                                    <h4 className="font-display text-sm font-semibold text-white truncate">
-                                        {t.name}
-                                    </h4>
-                                    <p className="text-xs font-mono text-cyan-300 truncate">{t.role}</p>
-                                    <p className="text-[11px] text-zinc-500 truncate">{t.company}</p>
-                                </div>
+                                <CheckCircleIcon className="w-4 h-4 text-emerald-400/70 shrink-0" />
                             </div>
                         </article>
                     ))}

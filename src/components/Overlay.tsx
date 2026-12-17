@@ -2,8 +2,23 @@
 
 import { motion, useTransform, MotionValue } from 'framer-motion';
 import { RESUME_DOWNLOAD_URL } from '@/components/Navbar';
+import {
+    BotIcon,
+    CloudIcon,
+    CodeIcon,
+    DownloadIcon,
+    LayoutIcon,
+    ServerIcon,
+    SparklesIcon,
+} from '@/components/Icons';
 
-const heroStack = ['Python', 'AI Agents & MCP', 'Node.js / TypeScript', 'React & Next.js', 'AWS'];
+const heroStack = [
+    { label: 'Python', icon: CodeIcon, color: 'text-amber-300' },
+    { label: 'AI Agents & MCP', icon: BotIcon, color: 'text-cyan-300' },
+    { label: 'Node.js / TypeScript', icon: ServerIcon, color: 'text-emerald-300' },
+    { label: 'React & Next.js', icon: LayoutIcon, color: 'text-sky-300' },
+    { label: 'AWS', icon: CloudIcon, color: 'text-orange-300' },
+];
 
 export default function Overlay({ scrollYProgress }: { scrollYProgress: MotionValue<number> }) {
     // Beat 1: Hero identity (0 -> 0.25)
@@ -39,7 +54,7 @@ export default function Overlay({ scrollYProgress }: { scrollYProgress: MotionVa
                     className="absolute inset-x-6 flex flex-col items-center justify-center text-center"
                 >
                     <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/[0.12] backdrop-blur-md text-xs font-mono text-zinc-300 mb-6">
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                        <SparklesIcon className="w-3.5 h-3.5 text-cyan-400" />
                         <span>Lead Full Stack AI Engineer • 8+ Years • Bengaluru</span>
                     </div>
 
@@ -53,14 +68,18 @@ export default function Overlay({ scrollYProgress }: { scrollYProgress: MotionVa
                     </p>
 
                     <div className="flex flex-wrap justify-center gap-2 mb-9">
-                        {heroStack.map((item) => (
-                            <span
-                                key={item}
-                                className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.09] text-xs font-mono text-zinc-300"
-                            >
-                                {item}
-                            </span>
-                        ))}
+                        {heroStack.map((item) => {
+                            const Icon = item.icon;
+                            return (
+                                <span
+                                    key={item.label}
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] text-xs font-mono text-zinc-200"
+                                >
+                                    <Icon className={`w-3.5 h-3.5 ${item.color}`} />
+                                    <span>{item.label}</span>
+                                </span>
+                            );
+                        })}
                     </div>
 
                     <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-3.5">
@@ -80,11 +99,7 @@ export default function Overlay({ scrollYProgress }: { scrollYProgress: MotionVa
                             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/[0.06] border border-white/15 text-white text-sm font-semibold hover:bg-white/10 hover:border-white/30 backdrop-blur-md transition-all"
                         >
                             <span>Download Resume</span>
-                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                <polyline points="7 10 12 15 17 10" />
-                                <line x1="12" y1="15" x2="12" y2="3" />
-                            </svg>
+                            <DownloadIcon className="w-4 h-4" />
                         </a>
                     </div>
                 </motion.div>
@@ -94,8 +109,9 @@ export default function Overlay({ scrollYProgress }: { scrollYProgress: MotionVa
                     style={{ y: y2, opacity: opacity2 }}
                     className="absolute inset-x-6 md:inset-x-12 flex flex-col items-start justify-center"
                 >
-                    <span className="text-xs font-mono uppercase tracking-[0.2em] text-cyan-400 mb-3">
-                        01 / Full-Stack Scale
+                    <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-cyan-400 mb-3">
+                        <ServerIcon className="w-3.5 h-3.5" />
+                        <span>01 / Full-Stack Scale</span>
                     </span>
                     <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold leading-tight max-w-2xl text-white">
                         Building & scaling end-to-end production systems.
@@ -110,8 +126,9 @@ export default function Overlay({ scrollYProgress }: { scrollYProgress: MotionVa
                     style={{ y: y3, opacity: opacity3 }}
                     className="absolute inset-x-6 md:inset-x-12 flex flex-col items-end justify-center text-right"
                 >
-                    <span className="text-xs font-mono uppercase tracking-[0.2em] text-emerald-400 mb-3">
-                        02 / AI-Native Architecture
+                    <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-emerald-400 mb-3">
+                        <BotIcon className="w-3.5 h-3.5" />
+                        <span>02 / AI-Native Architecture</span>
                     </span>
                     <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold leading-tight max-w-2xl text-white">
                         Architecting AI Agents, MCP & Cloud platforms.
@@ -126,8 +143,9 @@ export default function Overlay({ scrollYProgress }: { scrollYProgress: MotionVa
                     style={{ y: y4, opacity: opacity4 }}
                     className="absolute inset-x-6 flex flex-col items-center justify-center text-center"
                 >
-                    <span className="text-xs font-mono uppercase tracking-[0.2em] text-cyan-400 mb-3">
-                        03 / Engineering Leadership
+                    <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-cyan-400 mb-3">
+                        <SparklesIcon className="w-3.5 h-3.5" />
+                        <span>03 / Engineering Leadership</span>
                     </span>
                     <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-4 text-white">
                         Technical Leadership & Measurable Impact.

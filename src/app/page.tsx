@@ -9,15 +9,28 @@ import Experience from '@/components/Projects';
 import Philosophy from '@/components/Philosophy';
 import SkillsAndEducation from '@/components/SkillsAndEducation';
 import Testimonials from '@/components/Testimonials';
+import {
+    CalendarIcon,
+    CheckIcon,
+    CopyIcon,
+    DownloadIcon,
+    ExternalLinkIcon,
+    LinkedInIcon,
+    MailIcon,
+    MapPinIcon,
+    MessageIcon,
+    PhoneIcon,
+    SparklesIcon,
+} from '@/components/Icons';
 
 const EMAIL = 'vineetdhiman15@gmail.com';
 
 const socialLinks = [
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/vineetdhiman0', external: true },
-    { label: 'Topmate', href: 'https://topmate.io/vineetdhiman', external: true },
-    { label: 'Calendly', href: 'https://calendly.com/vineetdhiman15/30min', external: true },
-    { label: 'WhatsApp', href: 'https://wa.me/919780634425', external: true },
-    { label: '+91-9780634425', href: 'tel:+919780634425', external: false },
+    { label: 'LinkedIn', href: 'https://linkedin.com/in/vineetdhiman0', external: true, icon: LinkedInIcon },
+    { label: 'Topmate', href: 'https://topmate.io/vineetdhiman', external: true, icon: SparklesIcon },
+    { label: 'Calendly', href: 'https://calendly.com/vineetdhiman15/30min', external: true, icon: CalendarIcon },
+    { label: 'WhatsApp', href: 'https://wa.me/919780634425', external: true, icon: MessageIcon },
+    { label: '+91-9780634425', href: 'tel:+919780634425', external: false, icon: PhoneIcon },
 ];
 
 export default function Home() {
@@ -66,7 +79,7 @@ export default function Home() {
 
                 <div className="relative z-10 w-full max-w-5xl rounded-3xl p-8 sm:p-12 md:p-14 bg-gradient-to-b from-[#0e1118] to-[#090a0f] border border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] text-center flex flex-col items-center">
                     <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-mono mb-6">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <MapPinIcon className="w-3.5 h-3.5 text-emerald-400" />
                         <span>Bengaluru, India • Available for Leadership & AI Engineering</span>
                     </div>
 
@@ -83,11 +96,8 @@ export default function Home() {
                             href={`mailto:${EMAIL}`}
                             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-zinc-950 text-sm font-semibold hover:bg-cyan-300 transition-colors"
                         >
+                            <MailIcon className="w-4 h-4" />
                             <span>Email Me</span>
-                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                                <polyline points="22,6 12,13 2,6" />
-                            </svg>
                         </a>
 
                         <button
@@ -95,6 +105,11 @@ export default function Home() {
                             onClick={handleCopyEmail}
                             className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/[0.05] border border-white/15 text-zinc-200 text-sm font-mono hover:bg-white/10 transition-colors"
                         >
+                            {copied ? (
+                                <CheckIcon className="w-4 h-4 text-emerald-400" />
+                            ) : (
+                                <CopyIcon className="w-4 h-4 text-zinc-400" />
+                            )}
                             <span>{copied ? 'Copied!' : EMAIL}</span>
                         </button>
 
@@ -104,27 +119,28 @@ export default function Home() {
                             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-200 text-sm font-semibold hover:bg-cyan-400/20 transition-colors"
                         >
                             <span>Download Resume</span>
-                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                <polyline points="7 10 12 15 17 10" />
-                                <line x1="12" y1="15" x2="12" y2="3" />
-                            </svg>
+                            <DownloadIcon className="w-4 h-4" />
                         </a>
                     </div>
 
                     {/* Social Pills */}
                     <div className="flex flex-wrap justify-center gap-2.5 pt-8 border-t border-white/[0.07] w-full">
-                        {socialLinks.map((link) => (
-                            <a
-                                key={link.label}
-                                href={link.href}
-                                target={link.external ? '_blank' : undefined}
-                                rel={link.external ? 'noopener noreferrer' : undefined}
-                                className="px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.08] text-xs font-mono text-zinc-300 hover:text-white hover:border-white/25 transition-colors"
-                            >
-                                {link.label}
-                            </a>
-                        ))}
+                        {socialLinks.map((link) => {
+                            const Icon = link.icon;
+                            return (
+                                <a
+                                    key={link.label}
+                                    href={link.href}
+                                    target={link.external ? '_blank' : undefined}
+                                    rel={link.external ? 'noopener noreferrer' : undefined}
+                                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.08] text-xs font-mono text-zinc-300 hover:text-white hover:border-white/25 transition-colors"
+                                >
+                                    <Icon className="w-3.5 h-3.5 text-cyan-400" />
+                                    <span>{link.label}</span>
+                                    {link.external && <ExternalLinkIcon className="w-3 h-3 text-zinc-500" />}
+                                </a>
+                            );
+                        })}
                     </div>
                 </div>
 

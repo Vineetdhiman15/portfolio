@@ -1,82 +1,89 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import {
+    BotIcon,
+    BriefcaseIcon,
+    DatabaseIcon,
+    LayoutIcon,
+    ServerIcon,
+    ShieldCheckIcon,
+    SparklesIcon,
+    TerminalIcon,
+    TrendingUpIcon,
+    UserIcon,
+    UsersIcon,
+    ZapIcon,
+} from '@/components/Icons';
 
 const highlights = [
     {
         title: 'AI Agents & GenAI',
         desc: 'AI Agents, Agent Orchestration, Model Context Protocol (MCP), RAG pipelines, LangChain, OpenAI & Anthropic APIs',
-        icon: (
-            <svg className="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z" />
-                <path d="M16 14h2a4 4 0 0 1 4 4v2H2v-2a4 4 0 0 1 4-4h2" />
-                <circle cx="12" cy="14" r="2" />
-            </svg>
-        ),
+        icon: BotIcon,
+        accent: 'text-cyan-400',
     },
     {
         title: 'Backend & APIs',
         desc: 'Python, Node.js, TypeScript, Express.js, RESTful APIs, GraphQL/Apollo, BFF Middleware, Microservices',
-        icon: (
-            <svg className="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="3" width="20" height="7" rx="2" />
-                <rect x="2" y="14" width="20" height="7" rx="2" />
-                <line x1="6" y1="6.5" x2="6.01" y2="6.5" />
-                <line x1="6" y1="17.5" x2="6.01" y2="17.5" />
-            </svg>
-        ),
+        icon: ServerIcon,
+        accent: 'text-emerald-400',
     },
     {
         title: 'Frontend Architecture',
         desc: 'React, Next.js, Gatsby, Redux Toolkit/Saga, Micro Frontends (Module Federation), Design Systems',
-        icon: (
-            <svg className="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" />
-                <line x1="3" y1="9" x2="21" y2="9" />
-                <line x1="9" y1="21" x2="9" y2="9" />
-            </svg>
-        ),
+        icon: LayoutIcon,
+        accent: 'text-sky-400',
     },
     {
         title: 'Databases & Cloud',
         desc: 'PostgreSQL, MySQL, MongoDB, Firestore, Redis, AWS (S3, Lambda, CloudFront, EC2, IAM), Docker, Kubernetes',
-        icon: (
-            <svg className="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <ellipse cx="12" cy="5" rx="9" ry="3" />
-                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
-                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
-            </svg>
-        ),
+        icon: DatabaseIcon,
+        accent: 'text-amber-400',
     },
     {
         title: 'Engineering Leadership',
         desc: 'Clear priorities, individual KPIs, 1:1 reviews, code & design reviews, and roadmap/sprint planning with PMs',
-        icon: (
-            <svg className="w-4 h-4 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg>
-        ),
+        icon: UsersIcon,
+        accent: 'text-violet-400',
     },
     {
         title: 'Quality & DevOps',
         desc: 'CI/CD (GitHub Actions, Jenkins), Turborepo, Nx Monorepo, Jest, Cypress, TDD, WCAG 2.1 Accessibility',
-        icon: (
-            <svg className="w-4 h-4 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <polyline points="9 12 11 14 15 10" />
-            </svg>
-        ),
+        icon: ShieldCheckIcon,
+        accent: 'text-rose-400',
     },
 ];
 
 const keyMetrics = [
-    { stat: '8+ Yrs', label: 'Full-Stack & AI Experience', detail: 'Banking, Real Estate, E-Commerce & Health' },
-    { stat: '+32%', label: 'Conversion Uplift', detail: 'Micro Frontends + Microservices @ Sberbank' },
-    { stat: '+28%', label: 'GenAI Engagement', detail: 'Production LLM chat & recommendations' },
-    { stat: '-35%', label: 'API Round-Trips', detail: 'Node.js BFF decoupling 8+ services @ JPMC' },
+    {
+        stat: '8+ Yrs',
+        label: 'Full-Stack & AI Experience',
+        detail: 'Banking, Real Estate, E-Commerce & Health',
+        icon: BriefcaseIcon,
+        accent: 'text-cyan-400',
+    },
+    {
+        stat: '+32%',
+        label: 'Conversion Uplift',
+        detail: 'Micro Frontends + Microservices @ Sberbank',
+        icon: TrendingUpIcon,
+        accent: 'text-emerald-400',
+    },
+    {
+        stat: '+28%',
+        label: 'GenAI Engagement',
+        detail: 'Production LLM chat & recommendations',
+        icon: SparklesIcon,
+        accent: 'text-sky-400',
+    },
+    {
+        stat: '-35%',
+        label: 'API Round-Trips',
+        detail: 'Node.js BFF decoupling 8+ services @ JPMC',
+        icon: ZapIcon,
+        accent: 'text-amber-400',
+    },
 ];
 
 export default function About() {
@@ -98,8 +105,9 @@ export default function About() {
                 {/* Header */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                     <div>
-                        <span className="text-xs font-mono text-cyan-400 uppercase tracking-[0.2em] block mb-2.5">
-                            01 / Executive Summary
+                        <span className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase tracking-[0.2em] mb-2.5">
+                            <UserIcon className="w-3.5 h-3.5" />
+                            <span>01 / Executive Summary</span>
                         </span>
                         <h2 className="font-display text-4xl md:text-5xl font-bold text-white tracking-tight">
                             About Me
@@ -111,10 +119,12 @@ export default function About() {
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                             Open to Full-Time
                         </span>
-                        <span className="px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300">
+                            <UsersIcon className="w-3.5 h-3.5" />
                             Lead / EM
                         </span>
-                        <span className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300">
+                            <BriefcaseIcon className="w-3.5 h-3.5 text-zinc-400" />
                             Contract & Consulting
                         </span>
                     </div>
@@ -153,8 +163,9 @@ export default function About() {
                         </div>
 
                         <div className="pt-4 border-t border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <span className="text-xs font-mono uppercase tracking-wider text-zinc-500">
-                                Core Stack
+                            <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-zinc-400 shrink-0">
+                                <TerminalIcon className="w-3.5 h-3.5 text-cyan-400" />
+                                <span>Core Stack</span>
                             </span>
                             <p className="text-xs font-mono text-zinc-300">
                                 Python • Node.js • TypeScript • React • Next.js • AWS • AI Agents & MCP • PostgreSQL • Docker • K8s
@@ -164,42 +175,53 @@ export default function About() {
 
                     {/* Metrics 2x2 Bento Grid */}
                     <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-                        {keyMetrics.map((m, i) => (
-                            <div
-                                key={i}
-                                className="p-6 rounded-3xl bg-[#0b0b10]/90 border border-white/[0.08] hover:border-white/[0.18] transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] flex flex-col justify-between"
-                            >
-                                <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
-                                    Impact 0{i + 1}
-                                </span>
-                                <div className="my-3">
-                                    <div className="font-display text-3xl md:text-4xl font-extrabold tracking-tight bg-gradient-to-br from-white to-zinc-400 bg-clip-text text-transparent">
-                                        {m.stat}
+                        {keyMetrics.map((m, i) => {
+                            const Icon = m.icon;
+                            return (
+                                <div
+                                    key={i}
+                                    className="p-6 rounded-3xl bg-[#0b0b10]/90 border border-white/[0.08] hover:border-white/[0.18] transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] flex flex-col justify-between"
+                                >
+                                    <div className="flex items-center justify-between">
+                                        <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+                                            Impact 0{i + 1}
+                                        </span>
+                                        <div className="w-7 h-7 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center">
+                                            <Icon className={`w-3.5 h-3.5 ${m.accent}`} />
+                                        </div>
                                     </div>
-                                    <div className="text-sm font-medium text-cyan-300 mt-1">{m.label}</div>
+                                    <div className="my-3">
+                                        <div className="font-display text-3xl md:text-4xl font-extrabold tracking-tight bg-gradient-to-br from-white to-zinc-400 bg-clip-text text-transparent">
+                                            {m.stat}
+                                        </div>
+                                        <div className="text-sm font-medium text-cyan-300 mt-1">{m.label}</div>
+                                    </div>
+                                    <p className="text-xs text-zinc-500 leading-snug">{m.detail}</p>
                                 </div>
-                                <p className="text-xs text-zinc-500 leading-snug">{m.detail}</p>
-                            </div>
-                        ))}
+                            );
+                        })}
                     </div>
                 </div>
 
                 {/* Bottom Capabilities Bento Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {highlights.map((item, index) => (
-                        <div
-                            key={index}
-                            className="group p-6 rounded-2xl bg-[#0b0b10]/75 border border-white/[0.07] hover:border-cyan-400/30 hover:bg-[#0e1017] transition-all duration-300"
-                        >
-                            <div className="flex items-center gap-3 mb-3">
-                                <div className="w-8 h-8 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center group-hover:border-white/20 transition-colors">
-                                    {item.icon}
+                    {highlights.map((item, index) => {
+                        const Icon = item.icon;
+                        return (
+                            <div
+                                key={index}
+                                className="group p-6 rounded-2xl bg-[#0b0b10]/75 border border-white/[0.07] hover:border-cyan-400/30 hover:bg-[#0e1017] transition-all duration-300"
+                            >
+                                <div className="flex items-center gap-3 mb-3">
+                                    <div className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center group-hover:border-white/20 transition-colors">
+                                        <Icon className={`w-4 h-4 ${item.accent}`} />
+                                    </div>
+                                    <h3 className="font-display text-white font-semibold text-base">{item.title}</h3>
                                 </div>
-                                <h3 className="font-display text-white font-semibold text-base">{item.title}</h3>
+                                <p className="text-xs md:text-[13px] text-zinc-400 leading-relaxed">{item.desc}</p>
                             </div>
-                            <p className="text-xs md:text-[13px] text-zinc-400 leading-relaxed">{item.desc}</p>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             </motion.div>
         </section>

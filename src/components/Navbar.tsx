@@ -2,13 +2,22 @@
 
 import { useEffect, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
+import {
+    UserIcon,
+    BriefcaseIcon,
+    CompassIcon,
+    CpuIcon,
+    MessageIcon,
+    MailIcon,
+    DownloadIcon,
+} from '@/components/Icons';
 
 const navLinks = [
-    { label: 'About', href: '#about', id: 'about' },
-    { label: 'Experience', href: '#experience', id: 'experience' },
-    { label: 'Philosophy', href: '#philosophy', id: 'philosophy' },
-    { label: 'Skills', href: '#skills', id: 'skills' },
-    { label: 'Recommendations', href: '#testimonials', id: 'testimonials' },
+    { label: 'About', href: '#about', id: 'about', icon: UserIcon },
+    { label: 'Experience', href: '#experience', id: 'experience', icon: BriefcaseIcon },
+    { label: 'Philosophy', href: '#philosophy', id: 'philosophy', icon: CompassIcon },
+    { label: 'Skills', href: '#skills', id: 'skills', icon: CpuIcon },
+    { label: 'Recommendations', href: '#testimonials', id: 'testimonials', icon: MessageIcon },
 ];
 
 export const RESUME_DOWNLOAD_URL =
@@ -60,10 +69,7 @@ export default function Navbar() {
                 }`}
             >
                 {/* Brand */}
-                <a
-                    href="#top"
-                    className="flex items-center gap-2.5 pl-1 group"
-                >
+                <a href="#top" className="flex items-center gap-2.5 pl-1 group">
                     <span className="relative flex h-2.5 w-2.5">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                         <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
@@ -77,14 +83,13 @@ export default function Navbar() {
                 <div className="hidden md:flex items-center gap-1">
                     {navLinks.map((link) => {
                         const isActive = activeId === link.id;
+                        const Icon = link.icon;
                         return (
                             <a
                                 key={link.id}
                                 href={link.href}
-                                className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors ${
-                                    isActive
-                                        ? 'text-white'
-                                        : 'text-zinc-400 hover:text-zinc-100'
+                                className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full transition-colors ${
+                                    isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'
                                 }`}
                             >
                                 {isActive && (
@@ -94,6 +99,7 @@ export default function Navbar() {
                                         className="absolute inset-0 rounded-full bg-white/10 border border-white/10"
                                     />
                                 )}
+                                <Icon className={`w-3.5 h-3.5 relative z-10 ${isActive ? 'text-cyan-300' : 'text-zinc-500'}`} />
                                 <span className="relative z-10">{link.label}</span>
                             </a>
                         );
@@ -104,9 +110,10 @@ export default function Navbar() {
                 <div className="flex items-center gap-2">
                     <a
                         href="#contact"
-                        className="hidden sm:inline-flex px-3.5 py-1.5 text-xs font-medium text-zinc-300 hover:text-white transition-colors"
+                        className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:text-white transition-colors"
                     >
-                        Contact
+                        <MailIcon className="w-3.5 h-3.5 text-zinc-400" />
+                        <span>Contact</span>
                     </a>
                     <a
                         href={RESUME_DOWNLOAD_URL}
@@ -114,11 +121,7 @@ export default function Navbar() {
                         className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-zinc-950 text-xs font-semibold hover:bg-cyan-300 transition-colors shadow-sm"
                     >
                         <span>Resume</span>
-                        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                            <polyline points="7 10 12 15 17 10" />
-                            <line x1="12" y1="15" x2="12" y2="3" />
-                        </svg>
+                        <DownloadIcon className="w-3.5 h-3.5" />
                     </a>
 
                     {/* Mobile menu button */}
@@ -153,16 +156,20 @@ export default function Navbar() {
                     animate={{ opacity: 1, y: 0 }}
                     className="pointer-events-auto md:hidden fixed top-20 inset-x-4 rounded-2xl bg-[#0b0b10]/95 backdrop-blur-xl border border-white/15 p-3 shadow-2xl flex flex-col gap-1"
                 >
-                    {[...navLinks, { label: 'Contact', href: '#contact', id: 'contact' }].map((link) => (
-                        <a
-                            key={link.id}
-                            href={link.href}
-                            onClick={() => setMobileOpen(false)}
-                            className="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
-                        >
-                            {link.label}
-                        </a>
-                    ))}
+                    {[...navLinks, { label: 'Contact', href: '#contact', id: 'contact', icon: MailIcon }].map((link) => {
+                        const Icon = link.icon;
+                        return (
+                            <a
+                                key={link.id}
+                                href={link.href}
+                                onClick={() => setMobileOpen(false)}
+                                className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
+                            >
+                                <Icon className="w-4 h-4 text-cyan-400" />
+                                <span>{link.label}</span>
+                            </a>
+                        );
+                    })}
                 </motion.div>
             )}
         </header>

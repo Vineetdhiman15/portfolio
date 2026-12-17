@@ -3,6 +3,16 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
+import {
+    AwardIcon,
+    BriefcaseIcon,
+    CalendarIcon,
+    ListIcon,
+    MapPinIcon,
+    PanelLeftIcon,
+    TerminalIcon,
+    TrendingUpIcon,
+} from '@/components/Icons';
 
 interface ExperienceItem {
     company: string;
@@ -173,11 +183,15 @@ function ExperienceDetailCard({ exp }: { exp: ExperienceItem }) {
                     </div>
                 </div>
 
-                <div className="sm:text-right flex flex-row sm:flex-col items-center sm:items-end gap-3 sm:gap-1">
-                    <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-zinc-200">
-                        {exp.period}
+                <div className="sm:text-right flex flex-row sm:flex-col items-center sm:items-end gap-3 sm:gap-1.5">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-zinc-200">
+                        <CalendarIcon className="w-3 h-3 text-cyan-400" />
+                        <span>{exp.period}</span>
                     </span>
-                    <span className="text-xs font-mono text-zinc-500">{exp.location}</span>
+                    <span className="inline-flex items-center gap-1 text-xs font-mono text-zinc-500">
+                        <MapPinIcon className="w-3 h-3 text-zinc-500" />
+                        <span>{exp.location}</span>
+                    </span>
                 </div>
             </div>
 
@@ -187,9 +201,10 @@ function ExperienceDetailCard({ exp }: { exp: ExperienceItem }) {
                     {exp.highlights.map((metric) => (
                         <span
                             key={metric}
-                            className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-mono font-medium"
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-mono font-medium"
                         >
-                            {metric}
+                            <TrendingUpIcon className="w-3 h-3 text-emerald-400" />
+                            <span>{metric}</span>
                         </span>
                     ))}
                 </div>
@@ -209,7 +224,11 @@ function ExperienceDetailCard({ exp }: { exp: ExperienceItem }) {
             </ul>
 
             {/* Tech Tags */}
-            <div className="pt-5 border-t border-white/[0.07] flex flex-wrap gap-2">
+            <div className="pt-5 border-t border-white/[0.07] flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-zinc-500 mr-1">
+                    <TerminalIcon className="w-3 h-3 text-cyan-400/80" />
+                    <span>Stack:</span>
+                </span>
                 {exp.tech.map((t) => (
                     <span
                         key={t}
@@ -225,7 +244,7 @@ function ExperienceDetailCard({ exp }: { exp: ExperienceItem }) {
 
 export default function Experience() {
     const [selectedIndex, setSelectedIndex] = useState(0);
-    const [viewAll, setViewAll] = useState(false);
+    const [viewAll, setViewAll] = useState(true);
 
     const activeExp = experiences[selectedIndex];
 
@@ -246,8 +265,9 @@ export default function Experience() {
                 {/* Section Header + View Switcher */}
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
                     <div>
-                        <span className="text-xs font-mono text-cyan-400 uppercase tracking-[0.2em] block mb-2.5">
-                            02 / Career Journey
+                        <span className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase tracking-[0.2em] mb-2.5">
+                            <BriefcaseIcon className="w-3.5 h-3.5" />
+                            <span>02 / Career Journey</span>
                         </span>
                         <h2 className="font-display text-4xl md:text-5xl font-bold text-white tracking-tight">
                             Professional Experience
@@ -257,23 +277,25 @@ export default function Experience() {
                     <div className="inline-flex p-1 rounded-full bg-[#0b0b10] border border-white/10 self-start sm:self-auto">
                         <button
                             type="button"
-                            onClick={() => setViewAll(false)}
-                            className={`px-4 py-1.5 rounded-full text-xs font-mono transition-colors ${!viewAll
+                            onClick={() => setViewAll(true)}
+                            className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-mono transition-colors ${viewAll
                                 ? 'bg-white text-zinc-950 font-semibold'
                                 : 'text-zinc-400 hover:text-white'
                                 }`}
                         >
-                            Interactive View
+                            <ListIcon className="w-3.5 h-3.5" />
+                            <span>All Roles ({experiences.length})</span>
                         </button>
                         <button
                             type="button"
-                            onClick={() => setViewAll(true)}
-                            className={`px-4 py-1.5 rounded-full text-xs font-mono transition-colors ${viewAll
+                            onClick={() => setViewAll(false)}
+                            className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-mono transition-colors ${!viewAll
                                 ? 'bg-white text-zinc-950 font-semibold'
                                 : 'text-zinc-400 hover:text-white'
                                 }`}
                         >
-                            All Roles ({experiences.length})
+                            <PanelLeftIcon className="w-3.5 h-3.5" />
+                            <span>Interactive View</span>
                         </button>
                     </div>
                 </div>
@@ -358,10 +380,14 @@ export default function Experience() {
                 {/* Early Career Internships */}
                 <div className="mt-16 pt-10 border-t border-white/[0.07]">
                     <div className="flex items-center justify-between mb-5">
-                        <h3 className="font-display text-lg font-semibold text-zinc-200">
-                            Early Career Internships
+                        <h3 className="font-display text-lg font-semibold text-zinc-200 inline-flex items-center gap-2">
+                            <AwardIcon className="w-4 h-4 text-cyan-400" />
+                            <span>Early Career Internships</span>
                         </h3>
-                        <span className="text-xs font-mono text-zinc-500">2015 - 2017</span>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-500">
+                            <CalendarIcon className="w-3.5 h-3.5" />
+                            <span>2015 - 2017</span>
+                        </span>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         {internships.map((intern) => (
@@ -376,8 +402,14 @@ export default function Experience() {
                                     <p className="text-xs font-mono text-cyan-400 mt-0.5">{intern.role}</p>
                                 </div>
                                 <div className="flex justify-between items-center text-[11px] font-mono text-zinc-500 pt-2 border-t border-white/[0.05]">
-                                    <span>{intern.period}</span>
-                                    <span>{intern.location}</span>
+                                    <span className="inline-flex items-center gap-1">
+                                        <CalendarIcon className="w-3 h-3" />
+                                        <span>{intern.period}</span>
+                                    </span>
+                                    <span className="inline-flex items-center gap-1">
+                                        <MapPinIcon className="w-3 h-3" />
+                                        <span>{intern.location}</span>
+                                    </span>
                                 </div>
                             </div>
                         ))}
