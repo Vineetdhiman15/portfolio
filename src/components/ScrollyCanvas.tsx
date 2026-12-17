@@ -17,11 +17,11 @@ export default function ScrollyCanvas({
 
     const { scrollYProgress } = useScroll({
         target: containerRef,
-        offset: ["start start", "end end"],
+        offset: ["start start", "end start"],
     });
 
-    // Fade out canvas at the very end (0.9 to 1.0)
-    const canvasOpacity = useTransform(scrollYProgress, [0.92, 0.98], [1, 0]);
+    // Fade out canvas smoothly as user scrolls past the hero
+    const canvasOpacity = useTransform(scrollYProgress, [0.55, 1], [1, 0]);
 
     // Load images
     useEffect(() => {
@@ -134,8 +134,8 @@ export default function ScrollyCanvas({
 
 
     return (
-        <div id="top" ref={containerRef} className="h-[220vh] relative w-full bg-[#050508]">
-            <div className="sticky top-0 h-screen w-full overflow-hidden">
+        <div id="top" ref={containerRef} className="h-screen relative w-full bg-[#050508] overflow-hidden">
+            <div className="relative h-full w-full overflow-hidden">
                 <motion.div style={{ opacity: canvasOpacity }} className="absolute inset-0 w-full h-full">
                     <canvas
                         ref={canvasRef}
