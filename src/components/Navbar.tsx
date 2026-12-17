@@ -21,7 +21,7 @@ const navLinks = [
 ];
 
 export const RESUME_DOWNLOAD_URL =
-    'https://drive.google.com/uc?export=download&id=1vZxShxwY7lO6y8IAnZkiWdgSuLIMuyEY';
+    'https://drive.google.com/uc?export=download&id=1g92Rdl__ZMRLNJ58oVW_VweZvjzKtAxr';
 
 export default function Navbar() {
     const { scrollY } = useScroll();
